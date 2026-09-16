@@ -789,11 +789,11 @@
               id="thresholdSlider"
               min="50"
               max="99"
-              value="85"
+              value="80"
               step="1"
               oninput="updateThresholdLabel(this.value)"
             />
-            <span id="thresholdDisplay" style="font-weight: 700">85%</span>
+            <span id="thresholdDisplay" style="font-weight: 700">80%</span>
           </div>
         </div>
       </div>
@@ -824,7 +824,7 @@
             </div>
             <div class="meta-list">
               <div class="meta-item">
-                AI Threshold: <strong id="metaThreshold">85%</strong>
+                AI Threshold: <strong id="metaThreshold">80%</strong>
               </div>
               <div class="meta-item">
                 Gyro Pitch: <strong id="metaPitch">-</strong>
@@ -905,7 +905,7 @@
       // --- GYRO CONFIGURATION ---
       let beta = 0,
         gamma = 0;
-      let TARGET_BETA = 35;
+      let TARGET_BETA = 45;
       const TARGET_GAMMA = 0;
       let BETA_TOL = 3;
       let GAMMA_TOL = 3;
@@ -1050,7 +1050,7 @@
           document.getElementById("subtitleText").innerText =
             `Front cam (AI Auto-Capture)`;
         } else {
-          TARGET_BETA = 35;
+          TARGET_BETA = 45;
           BETA_TOL = 3;
           GAMMA_TOL = 3;
           document.getElementById("gauge").style.display = "block";
