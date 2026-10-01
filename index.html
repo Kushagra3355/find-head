@@ -870,22 +870,9 @@
       <div class="card capture-guidelines">
         <h2>Capture Guidelines</h2>
         <ol>
-          <li>Place the top of the head (vertex) inside the target box.</li>
-          <li>Use a clean camera lens.</li>
-          <li>Capture the image in bright, even lighting.</li>
-          <li>Keep the subject centered and fully visible.</li>
-          <li>Hold the camera steady and avoid movement.</li>
-          <li>Keep the camera at the recommended angle and distance.</li>
-          <li>Make sure the image is sharp and in focus.</li>
-          <li>Avoid shadows, glare, reflections, and dark areas.</li>
-          <li>Remove anything blocking the subject.</li>
-          <li>Keep the background simple when possible.</li>
-          <li>
-            Follow the on-screen guide and hold still until capture is complete.
-          </li>
-          <li>
-            Retake the image if it is blurry, poorly lit, tilted, or incomplete.
-          </li>
+          <li>Place your top of the head inside the target box.</li>
+          <li>Wait while Rootinly captures the top.</li>
+          <li>Once you hear the confirmation sound, the capture is completed.</li>
         </ol>
       </div>
     </main>
@@ -901,6 +888,74 @@
         isScanning = false,
         steadyCount = 0;
       const REQUIRED_STEADY_FRAMES = 8;
+
+      // --- AUDIO FEEDBACK ---
+      let loadingAudio = null;
+      let capturedAudio = null;
+
+      function initAudio() {
+        if (!loadingAudio) {
+          loadingAudio = new Audio("sound/loading.mpeg");
+          loadingAudio.preload = "auto";
+          loadingAudio.loop = true;
+        }
+        if (!capturedAudio) {
+          capturedAudio = new Audio("sound/captured_06FNaal2.mp3");
+          capturedAudio.preload = "auto";
+        }
+      }
+
+      function unlockAudio() {
+        initAudio();
+        // Warm up audio elements on user interaction
+        if (loadingAudio) {
+          loadingAudio
+            .play()
+            .then(() => {
+              loadingAudio.pause();
+              loadingAudio.currentTime = 0;
+            })
+            .catch(() => {});
+        }
+        if (capturedAudio) {
+          capturedAudio
+            .play()
+            .then(() => {
+              capturedAudio.pause();
+              capturedAudio.currentTime = 0;
+            })
+            .catch(() => {});
+        }
+      }
+
+      function playLoadingSound() {
+        initAudio();
+        if (loadingAudio && loadingAudio.paused) {
+          loadingAudio
+            .play()
+            .catch((e) => console.warn("Loading audio play blocked:", e));
+        }
+      }
+
+      function stopLoadingSound(reset = true) {
+        if (loadingAudio) {
+          loadingAudio.pause();
+          if (reset) {
+            loadingAudio.currentTime = 0;
+          }
+        }
+      }
+
+      function playConfirmationSound() {
+        initAudio();
+        stopLoadingSound(true);
+        if (capturedAudio) {
+          capturedAudio.currentTime = 0;
+          capturedAudio
+            .play()
+            .catch((e) => console.warn("Confirmation audio blocked:", e));
+        }
+      }
 
       // --- GYRO CONFIGURATION ---
       let beta = 0,
@@ -970,6 +1025,14 @@
 
         const rawJsonEl = document.getElementById("rawJsonResponse");
         if (rawJsonEl) rawJsonEl.textContent = JSON.stringify(data, null, 2);
+
+        if (
+          isApproved ||
+          (data.confidence !== undefined &&
+            data.confidence >= parseFloat(thresholdSlider.value))
+        ) {
+          playConfirmationSound();
+        }
       }
 
       function resetTest() {
@@ -1011,6 +1074,7 @@
       let currentDeviceId = null;
 
       async function toggleCamera() {
+        unlockAudio();
         if (
           document.getElementById("cameraContainer").style.display === "block"
         )
@@ -1101,6 +1165,7 @@
           steadyCount = 0;
           document.getElementById("liveHoldProgress").style.width = "0%";
           videoWrapper.classList.remove("detected", "gyro-ok");
+          stopLoadingSound(true);
 
           runInferenceLoop();
         } catch (err) {
@@ -1111,6 +1176,7 @@
 
       async function toggleLens() {
         if (currentFacingMode !== "environment") return;
+        stopLoadingSound(true);
         try {
           const allDevices = await navigator.mediaDevices.enumerateDevices();
           let backCameras = allDevices.filter(
@@ -1165,6 +1231,7 @@
                 steadyCount = 0;
                 document.getElementById("liveHoldProgress").style.width = "0%";
                 videoWrapper.classList.remove("detected", "gyro-ok");
+                stopLoadingSound(true);
               } else {
                 videoWrapper.classList.add("gyro-ok");
                 document.getElementById("guideMsg").textContent =
@@ -1227,6 +1294,7 @@
                   videoWrapper.classList.add("detected");
                   document.getElementById("guideMsg").textContent =
                     `Hold still... (AI: ${Math.round(data.confidence)}%)`;
+                  playLoadingSound();
                 } else {
                   steadyCount = 0;
                   videoWrapper.classList.remove("detected");
@@ -1234,6 +1302,7 @@
                     "Scalp not detected in box.";
                   document.getElementById("guideMsg").className =
                     "guide-main bad";
+                  stopLoadingSound(true);
                 }
 
                 document.getElementById("liveHoldProgress").style.width =
@@ -1243,6 +1312,7 @@
                   isScanning = false;
                   lastValidBeta = Math.round(beta);
                   lastValidGamma = Math.round(gamma);
+                  stopLoadingSound(true);
                   captureCameraSnapshot();
                   break;
                 }
@@ -1309,6 +1379,7 @@
       }
 
       async function switchCamera() {
+        stopLoadingSound(true);
         await startCameraStream(
           currentFacingMode === "environment" ? "user" : "environment",
         );
@@ -1316,6 +1387,7 @@
 
       function stopCamera() {
         isScanning = false;
+        stopLoadingSound(true);
         window.removeEventListener("deviceorientation", handleOrientation);
         if (currentStream) {
           currentStream.getTracks().forEach((track) => track.stop());

@@ -18,10 +18,12 @@ from ai_edge_litert.interpreter import Interpreter
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "model" / "vertex_classifier_quant.tflite"
 INDEX_PATH = BASE_DIR / "index.html"
+SOUND_DIR = BASE_DIR / "sound"
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -29,6 +31,9 @@ app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_credentials=True,
     allow_methods=["*"], allow_headers=["*"],
 )
+
+if SOUND_DIR.exists():
+    app.mount("/sound", StaticFiles(directory=str(SOUND_DIR)), name="sound")
 
 if not MODEL_PATH.exists():
     raise FileNotFoundError(f"Model file not found at: {MODEL_PATH}")
