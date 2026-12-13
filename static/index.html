@@ -723,17 +723,7 @@
         color: #a7f3d0;
       }
       .telemetry-row {
-        position: absolute;
-        top: 98px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 14;
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 94%;
-        pointer-events: none;
+        display: none !important;
       }
       .t-chip {
         font-size: 11px;
@@ -1877,6 +1867,7 @@
         let manualMode = false;
         let faceReadyForStep = false;
         let holdStartMs = null;
+        let settleUntilMs = 0;
         let stepEnterMs = 0;
         let lastVideoTime = -1;
         let sweepArmed = false;
@@ -1987,6 +1978,7 @@
           stepIdx = idx;
           const step = config.steps[idx];
           holdStartMs = null;
+          settleUntilMs = 0;
           sweepArmed = false;
           clearTimeout(sweepTimer);
           sweepTimer = null;
@@ -2252,6 +2244,7 @@
                 if (fullyVisible) {
                   faceReadyForStep = true;
                   stepEnterMs = Date.now();
+                  settleUntilMs = now + (step.id === "front" ? 2200 : 1000);
                   const arrow = document.getElementById("peekaiDirArrow");
                   if (step.arrow) {
                     document.getElementById("peekaiDirArrowIcon").textContent =
@@ -2262,7 +2255,9 @@
                     arrow.style.display = "flex";
                   }
                   document.getElementById("peekaiGuideTitle").textContent =
-                    step.name;
+                    step.id === "front"
+                      ? "Capture Front — Look straight ahead"
+                      : step.name;
                   document.getElementById("peekaiGuideTitle").className =
                     "guide-title";
                   document.getElementById("peekaiGuideSub").textContent =
@@ -2277,6 +2272,20 @@
                   requestAnimationFrame(frameLoop);
                   return;
                 }
+              }
+
+              if (now < settleUntilMs) {
+                const secs = Math.ceil((settleUntilMs - now) / 1000);
+                document.getElementById("peekaiGuideTitle").textContent =
+                  step.id === "front"
+                    ? `Capture Front — Get ready (${secs}s)`
+                    : `${step.name} — Get ready (${secs}s)`;
+                document.getElementById("peekaiGuideTitle").className =
+                  "guide-title";
+                document.getElementById("peekaiGuideSub").textContent =
+                  step.hint;
+                requestAnimationFrame(frameLoop);
+                return;
               }
 
               const f = config.framing;
