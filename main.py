@@ -15,7 +15,8 @@ from services import VertexValidatorService, get_guided_capture_config
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "model" / "vertex_classifier_quant.tflite"
-INDEX_PATH = BASE_DIR / "static" / "index.html"
+FRONTEND_DIR = BASE_DIR / "frontend"
+INDEX_PATH = FRONTEND_DIR / "index.html"
 SOUND_DIR = BASE_DIR / "sound"
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -37,7 +38,7 @@ validator_service = VertexValidatorService(MODEL_PATH)
 @app.get("/", response_class=FileResponse)
 async def serve_frontend():
     if not INDEX_PATH.exists():
-        raise HTTPException(status_code=404, detail="static/index.html not found.")
+        raise HTTPException(status_code=404, detail="frontend/index.html not found.")
     return FileResponse(str(INDEX_PATH), media_type="text/html")
 
 
@@ -65,6 +66,10 @@ async def validate_image(
         return validator_service.validate_bytes(image_bytes, threshold=threshold)
     except Exception:
         raise HTTPException(status_code=400, detail="Failed to decode image file.")
+
+
+if FRONTEND_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR)), name="frontend")
 
 
 def launch_browser(url: str = "http://127.0.0.1:5003"):
