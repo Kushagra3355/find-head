@@ -41,12 +41,12 @@
       }
 
       body {
-        background-color: var(--bg-page);
+        background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
         color: var(--text-main);
         min-height: 100vh;
         display: flex;
         flex-direction: column;
-        padding: 24px 16px;
+        padding: 28px 20px;
       }
 
       header {
@@ -114,9 +114,11 @@
 
       .card {
         background: var(--card-bg);
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        box-shadow:
+          0 10px 25px -5px rgba(15, 23, 42, 0.06),
+          0 4px 10px -2px rgba(15, 23, 42, 0.03);
         padding: 28px;
       }
 
@@ -133,49 +135,58 @@
       }
 
       .input-card {
-        border: 2px solid var(--border-color);
-        border-radius: 18px;
-        padding: 40px 24px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 44px 24px;
         min-height: 240px;
         text-align: center;
         cursor: pointer;
-        background: #fafbfc;
+        background: #ffffff;
         transition: all 0.2s ease;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        gap: 12px;
       }
       .input-card:hover {
         border-color: var(--primary);
-        background: #eff6ff;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+        background: #f0f7ff;
+        transform: translateY(-3px);
+        box-shadow: 0 14px 28px rgba(37, 99, 235, 0.12);
       }
-      .input-card.primary-action {
-        border-color: var(--primary);
-        background: #eff6ff;
+      .input-card:active {
+        transform: translateY(-1px);
       }
-      .input-card.primary-action:hover {
-        background: #e0f2fe;
-        border-color: var(--primary-hover);
+      .input-badge {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #475569;
+        transition: background 0.2s, color 0.2s;
       }
-
-      .input-icon {
-        font-size: 52px;
-        margin-bottom: 14px;
+      .input-card:hover .input-badge {
+        background: #dbeafe;
+        color: #1d4ed8;
       }
       .input-title {
-        font-size: 20px;
+        font-size: 22px;
         font-weight: 800;
         color: var(--text-main);
-        margin-bottom: 8px;
+        letter-spacing: -0.02em;
       }
-      .input-subtitle {
-        font-size: 13.5px;
+      .input-cta {
+        font-size: 13px;
+        font-weight: 600;
         color: var(--text-muted);
-        line-height: 1.5;
-        max-width: 300px;
+        transition: color 0.2s;
+      }
+      .input-card:hover .input-cta {
+        color: var(--primary);
       }
 
       .controls-bar {
@@ -941,6 +952,64 @@
         align-items: center;
         justify-content: center;
       }
+      /* PeekAI Prep Modal */
+      .prep-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10001;
+        background: rgba(9, 13, 22, 0.86);
+        backdrop-filter: blur(6px);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .prep-card {
+        width: 100%;
+        max-width: 460px;
+        background: #0f172a;
+        color: #f8fafc;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        padding: 28px 24px;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      }
+      .prep-card h2 {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      .prep-list {
+        margin: 14px 0 18px 18px;
+        font-size: 13.5px;
+        color: #cbd5e1;
+        line-height: 1.6;
+      }
+      .prep-list li {
+        margin-bottom: 6px;
+      }
+      .prep-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(59, 130, 246, 0.18);
+        color: #93c5fd;
+        margin-bottom: 16px;
+      }
+      .prep-status.ready {
+        background: rgba(16, 185, 129, 0.18);
+        color: #6ee7b7;
+      }
+      .prep-ready-q {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        color: #fff;
+      }
       .summary-modal {
         display: none;
         position: fixed;
@@ -1018,12 +1087,16 @@
     <main>
       <div class="card">
         <div class="input-methods-grid">
-          <div class="input-card primary-action" id="rootinlyLaunchBtn">
+          <div class="input-card" id="rootinlyLaunchBtn">
+            <span class="input-badge">Single Vertex</span>
             <div class="input-title">Rootinly Capture</div>
+            <span class="input-cta">Open Scanner →</span>
           </div>
 
           <div class="input-card" id="peekaiLaunchBtn">
+            <span class="input-badge">5-Step Guided</span>
             <div class="input-title">PeekAI Capture</div>
+            <span class="input-cta">Start Flow →</span>
           </div>
         </div>
 
@@ -1041,7 +1114,7 @@
             <span id="thresholdDisplay" style="font-weight: 700">80%</span>
           </div>
           <span id="peekaiStatusLabel" style="font-size: 12.5px; color: var(--text-muted)">
-            Silent mode · No sound
+            MediaPipe ready on demand
           </span>
         </div>
       </div>
@@ -1283,6 +1356,42 @@
       </div>
     </div>
 
+    <!-- PeekAI Preparation Popup (shown while MediaPipe loads) -->
+    <div class="prep-modal" id="peekaiPrepModal">
+      <div class="prep-card">
+        <h2>PeekAI Guided Capture</h2>
+        <div class="prep-status" id="peekaiPrepStatus">
+          Loading AI tracker...
+        </div>
+        <ol class="prep-list">
+          <li>Ensure bright, even lighting and keep your full face visible.</li>
+          <li>
+            Follow the on-screen directional arrows for Front, Left, Right,
+            Hairline, and Crown.
+          </li>
+          <li>Hold steady at each angle until auto-capture completes.</li>
+        </ol>
+        <div class="prep-ready-q">Ready to capture?</div>
+        <div style="display: flex; gap: 10px">
+          <button
+            class="btn btn-primary"
+            id="peekaiStartCaptureBtn"
+            style="flex: 1"
+            disabled
+          >
+            Loading...
+          </button>
+          <button
+            class="btn btn-secondary"
+            id="peekaiCancelPrepBtn"
+            style="flex: 1"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- PeekAI 5-Step Summary Modal -->
     <div class="summary-modal" id="peekaiSummaryModal">
       <div class="summary-inner">
@@ -1317,6 +1426,32 @@
       thresholdSlider.oninput = () => {
         thresholdDisplay.textContent = `${thresholdSlider.value}%`;
       };
+
+      // Shared capture shutter sound (/sound/captured_06FNaal2.mp3)
+      const capturedAudio = new Audio("/sound/captured_06FNaal2.mp3");
+      capturedAudio.preload = "auto";
+      let audioUnlocked = false;
+      function unlockCapturedSound() {
+        if (audioUnlocked) return;
+        capturedAudio.muted = true;
+        capturedAudio
+          .play()
+          .then(() => {
+            capturedAudio.pause();
+            capturedAudio.currentTime = 0;
+            capturedAudio.muted = false;
+            audioUnlocked = true;
+          })
+          .catch(() => {
+            capturedAudio.muted = false;
+          });
+      }
+      function playCapturedSound() {
+        try {
+          capturedAudio.currentTime = 0;
+          capturedAudio.play().catch(() => {});
+        } catch (e) {}
+      }
 
       // ════════════════════════════════════════════════════════════════
       // CONTROLLER 1: ROOTINLY CAPTURE (Exact Previous UI, No Sound)
@@ -1424,6 +1559,7 @@
           } catch (err) {
             alert("Could not access camera.");
             stop();
+          playCapturedSound();
           }
         }
 
@@ -1627,6 +1763,7 @@
             224,
           );
           stop();
+          playCapturedSound();
 
           document.getElementById("metaPitch").innerText =
             currentFacingMode === "user" ? "N/A" : `${lastValidBeta}°`;
@@ -1681,7 +1818,10 @@
           document.body.style.overflow = "auto";
         }
 
-        document.getElementById("rootinlyLaunchBtn").onclick = open;
+        document.getElementById("rootinlyLaunchBtn").onclick = () => {
+          unlockCapturedSound();
+          open();
+        };
         document.getElementById("rootinlyFlipBtn").onclick = () =>
           startCameraStream(
             currentFacingMode === "environment" ? "user" : "environment",
@@ -1920,6 +2060,7 @@
           const flash = document.getElementById("peekaiFlashOverlay");
           flash.classList.add("active");
           setTimeout(() => flash.classList.remove("active"), 180);
+          playCapturedSound();
 
           captures[stepIdx] = { stepId: step.id, stepName: step.name, url, meta };
           document.getElementById("peekaiCheckText").textContent =
@@ -1940,6 +2081,7 @@
 
         function showSummary() {
           stop();
+          playCapturedSound();
           const grid = document.getElementById("peekaiSummaryGrid");
           grid.innerHTML = "";
           captures.forEach((cap, idx) => {
@@ -2295,6 +2437,47 @@
           stage.style.display = "none";
         }
 
+        let prepCancelled = false;
+
+        async function openPrepModal() {
+          prepCancelled = false;
+          const modal = document.getElementById("peekaiPrepModal");
+          const statusEl = document.getElementById("peekaiPrepStatus");
+          const startBtn = document.getElementById("peekaiStartCaptureBtn");
+          modal.style.display = "flex";
+
+          if (landmarker && config) {
+            statusEl.textContent = "AI tracker ready";
+            statusEl.className = "prep-status ready";
+            startBtn.disabled = false;
+            startBtn.textContent = "Start Capture";
+            return;
+          }
+
+          statusEl.textContent = "Loading AI tracker...";
+          statusEl.className = "prep-status";
+          startBtn.disabled = true;
+          startBtn.textContent = "Loading...";
+
+          try {
+            if (!config) {
+              const res = await fetch("/api/guided-config");
+              config = await res.json();
+            }
+            await initMediaPipe();
+            if (!prepCancelled) {
+              statusEl.textContent = "AI tracker ready";
+              statusEl.className = "prep-status ready";
+              startBtn.disabled = false;
+              startBtn.textContent = "Start Capture";
+            }
+          } catch (e) {
+            statusEl.textContent = "Failed to load AI tracker";
+            startBtn.disabled = true;
+            startBtn.textContent = "Unavailable";
+          }
+        }
+
         async function launch(startStep = 0) {
           if (!config) {
             const res = await fetch("/api/guided-config");
@@ -2310,7 +2493,16 @@
         }
 
         document.getElementById("peekaiLaunchBtn").onclick = () =>
+          openPrepModal();
+        document.getElementById("peekaiCancelPrepBtn").onclick = () => {
+          prepCancelled = true;
+          document.getElementById("peekaiPrepModal").style.display = "none";
+        };
+        document.getElementById("peekaiStartCaptureBtn").onclick = () => {
+          unlockCapturedSound();
+          document.getElementById("peekaiPrepModal").style.display = "none";
           launch(0).catch((e) => alert(e.message));
+        };
         document.getElementById("peekaiExitBtn").onclick = stop;
         document.getElementById("peekaiFlipBtn").onclick = () =>
           startCamera(currentFacing === "user" ? "environment" : "user");
