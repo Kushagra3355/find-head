@@ -7,46 +7,221 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <title>Rootinly &amp; PeekAI Capture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <header class="app-header">
       <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M7 3H5C3.89543 3 3 3.89543 3 5V7M21 3H23C24.1046 3 25 3.89543 25 5V7M7 25H5C3.89543 25 3 24.1046 3 23V21M21 25H23C24.1046 25 25 24.1046 25 23V21"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle
+              cx="14"
+              cy="14"
+              r="5.5"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="14" cy="14" r="2" fill="currentColor" />
+          </svg>
+        </div>
         <div>
           <h1 class="brand-title">Scalp Image Validator</h1>
-          <p class="brand-subtitle">Rootinly &amp; PeekAI Capture Console</p>
+          <p class="brand-subtitle">Rootinly &amp; PeekAI Diagnostic Console</p>
         </div>
       </div>
-      <span id="serverBadge" class="badge-status online">Active</span>
+      <span id="serverBadge" class="badge-status online">System Active</span>
     </header>
 
-    <main>
-      <div class="card">
-        <div class="input-methods-grid">
-          <div class="input-card" id="rootinlyLaunchBtn">
-            <span class="input-badge">Single Vertex</span>
-            <div class="input-title">Rootinly Capture</div>
-            <span class="input-cta">Open Scanner →</span>
-          </div>
+    <main class="console-main">
+      <section class="console-hero">
+        <span class="hero-eyebrow">Clinical Capture Suite</span>
+        <h2 class="hero-heading">Select a capture protocol</h2>
+        <p class="hero-copy">
+          Guided vertex and multi-angle scalp photography with real-time pose
+          tracking and on-device quality validation.
+        </p>
+      </section>
 
-          <div class="input-card" id="peekaiLaunchBtn">
-            <span class="input-badge">5-Step Guided</span>
-            <div class="input-title">PeekAI Capture</div>
-            <span class="input-cta">Start Flow →</span>
+      <section class="card console-panel" aria-label="Capture protocols">
+        <div class="input-methods-grid">
+          <button class="input-card" id="rootinlyLaunchBtn" type="button">
+            <div class="input-card-top">
+              <div class="protocol-icon rootinly-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="8"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-dasharray="3 3"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="3.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="M12 2V5M12 19V22M2 12H5M19 12H22"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <span class="input-badge">Single Vertex</span>
+            </div>
+
+            <div class="input-card-body">
+              <div class="input-title">Rootinly Capture</div>
+              <p class="input-desc">
+                Precision crown &amp; vertex scan using device tilt guidance and
+                instant scalp AI verification.
+              </p>
+            </div>
+
+            <div class="input-card-footer">
+              <span class="input-cta">
+                Open Scanner
+                <svg
+                  class="cta-arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button class="input-card peekai-card" id="peekaiLaunchBtn" type="button">
+            <div class="input-card-top">
+              <div class="protocol-icon peekai-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="3.5"
+                    y="3.5"
+                    width="17"
+                    height="17"
+                    rx="5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <circle
+                    cx="12"
+                    cy="11"
+                    r="3.25"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="M7.5 17.5C8.6 15.8 10.2 15 12 15C13.8 15 15.4 15.8 16.5 17.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <span class="input-badge accent">5-Step Guided</span>
+            </div>
+
+            <div class="input-card-body">
+              <div class="input-title">PeekAI Capture</div>
+              <p class="input-desc">
+                Complete 5-view clinical sequence: Front, Left, Right, Hairline,
+                and Top Crown with auto-shutter.
+              </p>
+            </div>
+
+            <div class="input-card-footer">
+              <span class="input-cta">
+                Start Guided Flow
+                <svg
+                  class="cta-arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <div class="readiness-strip" aria-label="Preparation tips">
+          <div class="readiness-item">
+            <span class="readiness-dot"></span>
+            <span><strong>Bright, even lighting</strong> — avoid harsh shadows</span>
+          </div>
+          <div class="readiness-item">
+            <span class="readiness-dot"></span>
+            <span><strong>Clear view</strong> — keep hair parted at the crown</span>
+          </div>
+          <div class="readiness-item">
+            <span class="readiness-dot"></span>
+            <span><strong>Steady hold</strong> — auto-captures when locked</span>
           </div>
         </div>
-      </div>
+      </section>
 
       <dialog
         class="card capture-guidelines rootinly-guidelines-dialog"
         id="rootinlyGuidelinesDialog"
         aria-labelledby="rootinlyGuidelinesTitle"
       >
-        <h2 id="rootinlyGuidelinesTitle">Capture Guidelines</h2>
-        <ol>
-          <li>Place your top of the head inside the target box.</li>
-          <li>Wait while Rootinly captures the top.</li>
-          <li>Hold steady until the capture completes.</li>
+        <div class="dialog-header">
+          <div class="dialog-badge">Rootinly Protocol</div>
+          <h2 id="rootinlyGuidelinesTitle">Capture Guidelines</h2>
+          <p class="dialog-subtitle">
+            Follow these steps for an accurate vertex scan.
+          </p>
+        </div>
+        <ol class="guidelines-list">
+          <li>Place the top of your head inside the target frame.</li>
+          <li>Tilt the phone to 45° and wait while Rootinly locks onto the crown.</li>
+          <li>Hold steady until the progress bar completes auto-capture.</li>
         </ol>
         <div class="guidelines-actions">
           <button
@@ -73,7 +248,8 @@
     <div id="cameraContainer">
       <div class="top-bar" id="hud">
         <div class="title-group">
-          <div class="title">Scalp Scanner</div>
+          <div class="title-eyebrow">ROOTINLY SCANNER</div>
+          <div class="title">Scalp Vertex Viewfinder</div>
           <div class="subtitle" id="subtitleText">
             Target: 45° tilt · Rear cam
           </div>
@@ -85,7 +261,7 @@
               cy="28"
               r="23"
               fill="none"
-              stroke="rgba(255,255,255,.2)"
+              stroke="rgba(255,255,255,0.16)"
               stroke-width="4"
               stroke-dasharray="144.51"
               stroke-dashoffset="36.13"
@@ -113,7 +289,14 @@
 
       <div class="video-wrapper" id="videoWrapper">
         <video id="cameraVideo" autoplay playsinline muted></video>
-        <div class="scanner-overlay"><div class="scanner-box"></div></div>
+        <div class="scanner-overlay">
+          <div class="scanner-box">
+            <span class="reticle-corner tl" aria-hidden="true"></span>
+            <span class="reticle-corner tr" aria-hidden="true"></span>
+            <span class="reticle-corner bl" aria-hidden="true"></span>
+            <span class="reticle-corner br" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
 
       <div class="bottom-hud">
@@ -135,20 +318,32 @@
           <div class="hold-progress-bar" id="liveHoldProgress"></div>
         </div>
         <div class="camera-actions">
-          <button class="cam-btn" id="rootinlyFlipBtn">Flip Cam</button>
-          <button class="cam-btn" id="lensBtn" style="display: none">
+          <button class="cam-btn" id="rootinlyFlipBtn" type="button">
+            Flip Cam
+          </button>
+          <button
+            class="cam-btn"
+            id="lensBtn"
+            type="button"
+            style="display: none"
+          >
             Switch Lens
           </button>
-          <button class="cam-btn" id="rootinlyCancelBtn">✕ Cancel</button>
+          <button class="cam-btn cam-btn-danger" id="rootinlyCancelBtn" type="button">
+            ✕ Cancel
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Rootinly Summary Modal (same look as PeekAI, no confidence) -->
+    <!-- Rootinly Summary Modal -->
     <div class="summary-modal" id="rootinlySummaryModal">
       <div class="summary-inner">
         <div class="summary-header">
-          <h2 style="margin-bottom: 6px">✓ Rootinly Capture Complete</h2>
+          <div>
+            <span class="summary-pill">Capture Verified</span>
+            <h2>✓ Rootinly Capture Complete</h2>
+          </div>
           <button
             class="summary-close-btn"
             id="rootinlyDoneBtn"
@@ -158,29 +353,29 @@
             ✕
           </button>
         </div>
-        <p style="font-size: 13.5px; color: #94a3b8">
-          Review your vertex photo below. Retake it or download it.
+        <p class="summary-lead">
+          Review your vertex photo below. Retake it or download the full-resolution frame.
         </p>
         <div class="summary-grid single">
           <div class="summary-card full">
             <img id="rootinlySummaryImg" src="" alt="Top / Vertex" />
             <div class="summary-meta" style="text-align: center">
-              <strong>Top/vertex</strong>
+              <strong>Top / Vertex</strong>
             </div>
           </div>
         </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <div class="summary-actions">
           <button
             class="btn btn-primary"
             id="rootinlyDownloadBtn"
-            style="flex: 1"
+            type="button"
           >
-            Download
+            Download Image
           </button>
           <button
             class="btn btn-secondary"
             id="rootinlyRetakeBtn"
-            style="flex: 1"
+            type="button"
           >
             Retake
           </button>
@@ -196,8 +391,12 @@
 
       <div class="peekai-top-hud">
         <div class="peekai-top-bar">
-          <button class="icon-pill" id="peekaiExitBtn">✕ Exit PeekAI</button>
-          <button class="icon-pill" id="peekaiFlipBtn">Flip</button>
+          <button class="icon-pill" id="peekaiExitBtn" type="button">
+            ✕ Exit PeekAI
+          </button>
+          <button class="icon-pill" id="peekaiFlipBtn" type="button">
+            Flip Cam
+          </button>
         </div>
         <div class="step-pills" id="peekaiStepPills">
           <div class="step-pill active" data-step="0">1. Front</div>
@@ -217,7 +416,12 @@
       </div>
 
       <div class="overlay-center">
-        <div class="scanner-box" id="peekaiScannerBox"></div>
+        <div class="scanner-box" id="peekaiScannerBox">
+          <span class="reticle-corner tl" aria-hidden="true"></span>
+          <span class="reticle-corner tr" aria-hidden="true"></span>
+          <span class="reticle-corner bl" aria-hidden="true"></span>
+          <span class="reticle-corner br" aria-hidden="true"></span>
+        </div>
         <div class="dir-arrow" id="peekaiDirArrow" style="display: none">
           <span class="dir-arrow-icon" id="peekaiDirArrowIcon">→</span>
           <span class="dir-arrow-text" id="peekaiDirArrowText">Move</span>
@@ -225,7 +429,7 @@
       </div>
 
       <div class="peekai-bottom-hud">
-        <button class="manual-banner" id="peekaiManualFallbackBtn">
+        <button class="manual-banner" id="peekaiManualFallbackBtn" type="button">
           Having trouble? Switch to Manual Mode
         </button>
         <div class="guide-banner">
@@ -241,7 +445,7 @@
               cy="39"
               r="34"
               fill="none"
-              stroke="rgba(255,255,255,0.18)"
+              stroke="rgba(255,255,255,0.16)"
               stroke-width="5"
             />
             <circle
@@ -257,7 +461,7 @@
               stroke-dashoffset="213.63"
             />
           </svg>
-          <button class="shutter-btn" id="peekaiShutterBtn" disabled>
+          <button class="shutter-btn" id="peekaiShutterBtn" type="button" disabled>
             AUTO
           </button>
         </div>
@@ -266,34 +470,35 @@
       <div class="flash-overlay" id="peekaiFlashOverlay"></div>
       <div class="check-overlay" id="peekaiCheckOverlay">
         <div class="check-circle">✓</div>
-        <div style="font-size: 18px; font-weight: 800" id="peekaiCheckText">
-          Captured!
-        </div>
+        <div class="check-text" id="peekaiCheckText">Captured!</div>
       </div>
     </div>
 
     <!-- PeekAI Preparation Popup (shown while MediaPipe loads) -->
     <div class="prep-modal" id="peekaiPrepModal">
       <div class="prep-card">
-        <h2>PeekAI Guided Capture</h2>
+        <div class="prep-header">
+          <span class="dialog-badge accent">PeekAI 5-Step Flow</span>
+          <h2>PeekAI Guided Capture</h2>
+        </div>
         <div class="prep-status" id="peekaiPrepStatus">
           Loading AI tracker...
         </div>
         <ol class="prep-list">
           <li>Ensure bright, even lighting and keep your full face visible.</li>
-          <li>Keep your head inside the box.</li>
+          <li>Keep your head centered inside the target frame.</li>
           <li>
-            Follow the on-screen directional arrows for Front, Left, Right,
+            Follow the on-screen directional cues for Front, Left, Right,
             Hairline, and Crown.
           </li>
           <li>Hold steady at each angle until auto-capture completes.</li>
         </ol>
-        <div class="prep-ready-q">Ready to capture?</div>
-        <div style="display: flex; gap: 10px">
+        <div class="prep-ready-q">Ready to begin capture?</div>
+        <div class="prep-actions">
           <button
             class="btn btn-primary"
             id="peekaiStartCaptureBtn"
-            style="flex: 1"
+            type="button"
             disabled
           >
             Loading...
@@ -301,7 +506,7 @@
           <button
             class="btn btn-secondary"
             id="peekaiCancelPrepBtn"
-            style="flex: 1"
+            type="button"
           >
             Cancel
           </button>
@@ -313,7 +518,10 @@
     <div class="summary-modal" id="peekaiSummaryModal">
       <div class="summary-inner">
         <div class="summary-header">
-          <h2 style="margin-bottom: 6px">✓ PeekAI Capture Complete</h2>
+          <div>
+            <span class="summary-pill">5-View Sequence Verified</span>
+            <h2>✓ PeekAI Capture Complete</h2>
+          </div>
           <button
             class="summary-close-btn"
             id="peekaiCloseSummaryBtn"
@@ -323,17 +531,17 @@
             ✕
           </button>
         </div>
-        <p style="font-size: 13.5px; color: #94a3b8">
-          Review all 5 views below. Retake any individual view or download all.
+        <p class="summary-lead">
+          Review all 5 clinical views below. Retake any individual view or download the complete set.
         </p>
         <div class="summary-grid" id="peekaiSummaryGrid"></div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <div class="summary-actions">
           <button
             class="btn btn-primary"
             id="peekaiDownloadAllBtn"
-            style="flex: 1"
+            type="button"
           >
-            Download All
+            Download All (5 Photos)
           </button>
         </div>
       </div>
